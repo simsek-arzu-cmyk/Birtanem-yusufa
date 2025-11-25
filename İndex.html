@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sana Özel Bir Sayfa ❤️</title>
+    <style>
+        /* Temel Stil */
+        body {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            background-color: #fce4ec; /* Açık pembe arka plan */
+            font-family: 'Arial', sans-serif;
+            overflow-x: hidden; /* Yatay taşmayı önler */
+            position: relative; /* Uçan kalpler için */
+        }
+
+        /* Fotoğraf Stili */
+        .main-image-container {
+            margin-bottom: 30px;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+            max-width: 90%;
+            height: auto;
+        }
+
+        .main-image {
+            max-width: 100%;
+            height: auto;
+            display: block;
+            border-radius: 20px;
+        }
+
+        /* Ana Mesaj Kutusu */
+        .message-box {
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);
+            padding: 30px 50px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            text-align: center;
+            z-index: 10;
+            position: relative;
+            animation: pulse 1.5s infinite alternate;
+            max-width: 90%;
+            box-sizing: border-box;
+            margin-bottom: 20px;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2); }
+            100% { transform: scale(1.02); box-shadow: 0 12px 35px rgba(0, 0, 0, 0.3); }
+        }
+
+        h1 {
+            color: #d1127e;
+            font-size: 2.2em;
+            margin-bottom: 10px;
+            animation: text-pop 2s ease-out infinite alternate; /* Metin animasyonu */
+        }
+
+        p {
+            color: #a70e61;
+            font-size: 1.1em;
+            animation: text-fadein 2.5s ease-out;
+        }
+
+        @keyframes text-pop {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.03); }
+            100% { transform: scale(1); }
+        }
+
+        @keyframes text-fadein {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Spotify Butonu ve Kalp Şekli */
+        .music-button {
+            display: flex; /* İçeriği ortalamak için */
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            background-color: #e91e63;
+            color: white;
+            border: none;
+            width: 150px; /* Kalp butonunun genişliği */
+            height: 150px; /* Kalp butonunun yüksekliği */
+            font-size: 1.2em;
+            font-weight: bold;
+            cursor: pointer;
+            z-index: 15;
+            transition: all 0.3s ease;
+            transform: rotate(-45deg); /* Kalp şekli için döndür */
+            margin-top: 10px;
+            border-radius: 0 50% 50% 50%; /* Alt köşe yarıçapı */
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            text-decoration: none; /* Link stilini kaldırmak için */
+            outline: none; /* Odaklanma çizgisini kaldırmak için */
+        }
+        .music-button span {
+            transform: rotate(45deg); /* Metni düzeltmek için ters döndür */
+            display: block;
+        }
+
+        .music-button:before, .music-button:after {
+            content: '';
+            position: absolute;
+            background-color: #e91e63;
+            border-radius: 50%;
+            width: 100%;
+            height: 100%;
+        }
+
+        .music-button:before {
+            top: -50%;
+            left: 0;
+        }
+
+        .music-button:after {
+            left: 50%;
+            top: 0;
+        }
+
+        .music-button:hover {
+            background-color: #d81b60;
+            transform: rotate(-45deg) scale(1.05); /* Hoverda hafif büyür */
+            box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+        }
+        .music-button:hover:before, .music-button:hover:after {
+             background-color: #d81b60;
+        }
+
+        /* Spotify iframe'inin görünmesi */
+        #spotify-container {
+            display: none;
+            margin-top: 20px;
+            z-index: 10;
+            max-width: 90%;
+        }
+        
+        /* Yanıp Sönen Kalpler */
+        .heart-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 5;
+        }
+
+        .heart {
+            position: absolute;
+            font-size: 2em;
+            color: #ff69b4;
+            opacity: 0;
+            animation: sparkle 5s infinite;
+        }
+
+        .heart:nth-child(1) { top: 10%; left: 15%; animation-delay: 0s; }
+        .heart:nth-child(2) { top: 80%; left: 85%; animation-delay: 1.5s; }
+        .heart:nth-child(3) { top: 50%; left: 5%; animation-delay: 3s; }
+        .heart:nth-child(4) { top: 30%; left: 90%; animation-delay: 0.5s; }
+        .heart:nth-child(5) { top: 90%; left: 30%; animation-delay: 2.5s; }
+        .heart:nth-child(6) { top: 5%; left: 60%; animation-delay: 4s; }
+        .heart:nth-child(7) { top: 70%; left: 50%; animation-delay: 1s; }
+        .heart:nth-child(8) { top: 20%; left: 40%; animation-delay: 3.5s; }
+
+        @keyframes sparkle {
+            0% { opacity: 0; transform: scale(1) rotate(0deg); }
+            50% { opacity: 0.8; transform: scale(1.3) rotate(15deg); }
+            100% { opacity: 0; transform: scale(1) rotate(0deg); }
+        }
+
+        /* Uçan Kalpler (Yeni Eklendi) */
+        .flying-heart {
+            position: absolute;
+            font-size: 1.5em; /* Uçan kalp boyutu */
+            color: #ff527c; /* Daha canlı pembe */
+            animation: flyup 10s linear infinite;
+            pointer-events: none;
+            z-index: 3; /* Arka planda kalsın */
+            opacity: 0;
+        }
+
+        @keyframes flyup {
+            0% { transform: translateY(0) rotate(0deg) scale(0.5); opacity: 0; }
+            10% { opacity: 1; }
+            80% { opacity: 0.8; }
+            100% { transform: translateY(-100vh) rotate(360deg) scale(1.5); opacity: 0; }
+        }
+
+        /* Pop-up (Modal) Stili */
+        .popup {
+            display: none;
+            position: fixed;
+            z-index: 100;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(5px); /* Hafif bulanıklık efekti */
+        }
+
+        .popup-content {
+            background-color: #ffffff;
+            margin: 15% auto;
+            padding: 30px;
+            border: 5px solid #ff69b4;
+            width: 80%;
+            max-width: 400px;
+            text-align: center;
+            border-radius: 15px;
+            animation: popin 0.5s ease-out;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+        }
+
+        @keyframes popin {
+            from { transform: scale(0.5); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .close-btn {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        .close-btn:hover,
+        .close-btn:focus {
+            color: #d1127e;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .popup-text {
+            color: #d1127e;
+            font-size: 1.8em;
+            font-weight: bold;
+        }
+
+        @media (max-width: 600px) {
+            .message-box {
+                padding: 20px 30px;
+            }
+            h1 {
+                font-size: 1.8em;
+            }
+            p {
+                font-size: 1em;
+            }
+            .popup-text {
+                font-size: 1.4em;
+            }
+            .music-button {
+                width: 120px;
+                height: 120px;
+                font-size: 1em;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="heart-container">
+        <span class="heart">❤️</span>
+        <span class="heart">💖</span>
+        <span class="heart">❤️</span>
+        <span class="heart">💖</span>
+        <span class="heart">❤️</span>
+        <span class="heart">💖</span>
+        <span class="heart">❤️</span>
+        <span class="heart">💖</span>
+    </div>
+
+    <div class="flying-hearts-container">
+        </div>
+
+    <div class="main-image-container">
+        <img src="https://i.ibb.co/LdDdbLhR/2025-11-17-20-22-44-770.jpg" alt="Sevgilim" class="main-image">
+    </div>
+
+    <div class="message-box">
+        <h1>Sevgilim İçin...</h1>
+        <p>Bu sayfa sadece senin için. Seni çok seviyorum! ❤️</p>
+    </div>
+
+    <button class="music-button" onclick="playMusic()">
+        <span>BAS VE DİNLE</span>
+    </button>
+    
+    <div id="spotify-container">
+        <iframe style="border-radius:12px" src="http://googleusercontent.com/spotify.com/3" width="100%" height="152" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+    </div>
+
+    <div id="lovePopup" class="popup">
+        <div class="popup-content">
+            <span class="close-btn" onclick="closePopup()">×</span>
+            <p class="popup-text">SENİ SEVİYORUM YUSUF! 😍</p>
+            <p>Hayatımda olduğun için çok mutluyum.</p>
+        </div>
+    </div>
+
+    <script>
+        // Müzik Çalma Fonksiyonu
+        function playMusic() {
+            document.getElementById('spotify-container').style.display = 'block';
+            document.querySelector('.music-button').style.display = 'none';
+        }
+
+        // Pop-up'ı açan fonksiyon
+        function openPopup() {
+            document.getElementById('lovePopup').style.display = 'block';
+        }
+
+        // Pop-up'ı kapatan fonksiyon
+        function closePopup() {
+            document.getElementById('lovePopup').style.display = 'none';
+        }
+
+        // Sayfa yüklendikten 3 saniye sonra pop-up'ı aç
+        window.onload = function() {
+            setTimeout(openPopup, 3000);
+            createFlyingHearts(); // Uçan kalpleri başlat
+        };
+
+        // Kullanıcı pop-up'ın dışında bir yere tıklarsa kapat
+        window.onclick = function(event) {
+            const popup = document.getElementById('lovePopup');
+            if (event.target == popup) {
+                closePopup();
+            }
+        }
+
+        // Uçan kalpleri oluşturan fonksiyon (Yeni eklendi)
+        function createFlyingHearts() {
+            const container = document.querySelector('.flying-hearts-container');
+            const colors = ['#ff527c', '#ff85a2', '#ffbed3', '#ffc0cb']; // Kalp renkleri
+            const heartIcons = ['❤️', '💖', '💗', '💕']; // Kalp ikonları
+
+            for (let i = 0; i < 20; i++) { // 20 adet kalp oluştur
+                const heart = document.createElement('span');
+                heart.classList.add('flying-heart');
+                heart.innerHTML = heartIcons[Math.floor(Math.random() * heartIcons.length)];
+                heart.style.left = Math.random() * 100 + 'vw'; // Ekranın rastgele genişliğinde başla
+                heart.style.animationDuration = (Math.random() * 5 + 7) + 's'; // 7-12 saniye arası animasyon süresi
+                heart.style.animationDelay = (Math.random() * 10) + 's'; // Rastgele gecikme
+                heart.style.color = colors[Math.floor(Math.random() * colors.length)]; // Rastgele renk
+                heart.style.fontSize = (Math.random() * 1.5 + 1) + 'em'; // Rastgele boyut
+                container.appendChild(heart);
+            }
+        }
+    </script>
+
+</body>
+</html>
